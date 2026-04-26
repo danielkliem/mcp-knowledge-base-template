@@ -1,0 +1,26 @@
+# Caddyfile example for mcp-knowledge-base-template.
+#
+# Replace your-mcp.example.com with your domain.
+# Replace YOUR_TOKEN_HERE with a strong random token. Generate one with:
+#   openssl rand -hex 32
+#
+# The token sits in the URL path so MCP clients can connect without
+# bespoke header support. Caddy rewrites the token URL to /mcp and
+# proxies upstream. Anything else returns 404.
+
+your-mcp.example.com {
+    handle /mcp/YOUR_TOKEN_HERE {
+        uri replace /mcp/YOUR_TOKEN_HERE /mcp
+        reverse_proxy localhost:8000 {
+            header_up Host localhost:8000
+        }
+    }
+
+    handle /health {
+        reverse_proxy localhost:8000
+    }
+
+    handle {
+        respond 404
+    }
+}

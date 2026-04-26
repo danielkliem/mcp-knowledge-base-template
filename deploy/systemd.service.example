@@ -1,0 +1,18 @@
+[Unit]
+Description=mcp-knowledge-base-template MCP server
+After=network.target
+
+[Service]
+Type=simple
+User=mcp
+WorkingDirectory=/opt/mcp-kb
+Environment=MCP_KB_DB=/opt/mcp-kb/kb.db
+# Optional bearer token for HTTP transport. Generate with `openssl rand -hex 32`.
+# If unset, the server accepts unauthenticated requests on its bound port.
+# Environment=MCP_KB_API_TOKEN=YOUR_TOKEN_HERE
+ExecStart=/opt/mcp-kb/.venv/bin/python /opt/mcp-kb/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
